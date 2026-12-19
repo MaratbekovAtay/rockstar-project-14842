@@ -72,7 +72,11 @@ inline void checkForLateKeys()
         if (track[i].type != KEY_NULL && ms > track[i].timestamp) {
             if (ms - track[i].timestamp > reactionEpsilon + forgivenessEpsilon) {
                 track[i].type = KEY_NULL;
-                // TODO
+
+                // TODO => if note missed record it
+                misses++;
+                combo = 0;
+                play(keyMissSound);
             }
         }
     }
