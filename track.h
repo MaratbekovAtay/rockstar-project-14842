@@ -34,11 +34,34 @@ inline void registerKeyPress(unsigned int key)
 {
     if (isValidStroke(key, dtmsSince(startTime))) {
         switch (key) {
-        // TODO
+        // TODO => if user pressed button in time there will be played individual sound
+        case KEY_ONE:
+            play(key1Sound);
+            break;
+        case KEY_TWO:
+            play(key2Sound);
+            break;
+        case KEY_THREE:
+            play(key3Sound);
+            break;
+        case KEY_FOUR:
+            play(key4Sound);
+            break;
         }
-        // TODO
+
+        // TODO => making score and combo of the game, also if combo will be more than record, code will preserve it
+        score++;
+        combo++;
+
+        if (combo > maxCombo) {
+            maxCombo = combo;
+        }
+
     } else {
-        // TODO
+        // TODO => if user doesn't pressed button in time, score of misses will preserve miss and combo will be zero, also sound of miss
+        misses++;
+        combo = 0;
+        play(keyMissSound);
     }
 }
 

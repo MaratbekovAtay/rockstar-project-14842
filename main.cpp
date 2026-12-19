@@ -9,7 +9,7 @@ void update()
 {
     switch (programState) {
     case menuState:
-        // TODO
+        // TODO => menu while Enter will be pressed
         if(IsKeyPressed(KEY_ENTER)) {
             programState = playingState;
             startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);

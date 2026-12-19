@@ -5,3 +5,5 @@ Before starting the practical part of the project, I spent time understanding th
 ## First changes
 --add menu (main.cpp)
     start game on Enter in menu.
+--add scoring (track.h)
+    add score, combo, and miss sounds on key press.
