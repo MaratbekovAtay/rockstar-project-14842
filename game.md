@@ -1,0 +1,7 @@
+## Preparation and Learnings
+
+Before starting the practical part of the project, I spent time understanding the starter code and the assignment requirements. With friday extra class i looked through the starter code, with group WARC session i find out parts which i need to learn (given variables, functions, structure and other important things), after lectures i asked these important parts prof. Toksaitov and for extra explanations i asked all those also to Luna. Noted all earned infos for example: "score", "combo", "misses" variables and "registrerKeyPress", "CheckForLateKeys" functions and what specifically have to do in //TODO parts of code. In the end i also learned code withmyself and made beginning plan. So i was ready for practical part.
+
+## First changes
+--add menu (main.cpp)
+    start game on Enter in menu.
