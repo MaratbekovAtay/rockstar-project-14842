@@ -9,3 +9,7 @@ Before starting the practical part of the project, I spent time understanding th
     add score, combo, and miss sounds on key press.
 --add logic for missed notes (track.h)
     add sound for missed notes and combo cancell for it.
+
+## Second changes
+--add falling notes (graphics.h)
+    firstly converted time to pixels, make logic to remove unnecessery notes then drawing process code itself.

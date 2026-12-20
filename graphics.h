@@ -81,7 +81,36 @@ inline void drawKeys()
     for (int i = trackSize - 1; i >= 0; i--) {
         const KeyboardKey type = track[i].type;
 
-        // TODO
+        // TODO => drawing notes
+        if (type == KEY_NULL) { // removing already played or missed notes
+            continue;
+        }
+
+        const float timeLeft = static_cast<float>(track[i].timestamp - currentTime); // note's height: ccenter of note on the line at the moment of timestamp
+        const float y = yLimit - timeLeft * movementSpeed - keySize * 0.5f;
+
+        if (y > screenSize.y || y < -keySize) { // removing too far notes (too high or too down)
+            continue;
+        }
+
+        const float x = xOffset + static_cast<float>(type - KEY_ONE) * keySize; // track's number: 0, 1, 2 or 3
+
+        switch (type) { // drawing process itself
+        case KEY_ONE:
+            drawTexture(key1Texture, { x, y }, keySize);
+            break;
+        case KEY_TWO:
+            drawTexture(key2Texture, { x, y }, keySize);
+            break;
+        case KEY_THREE:
+            drawTexture(key3Texture, { x, y }, keySize);
+            break;
+        case KEY_FOUR:
+            drawTexture(key4Texture, { x, y }, keySize);
+            break;
+        default:
+            break;
+        }
     }
 }
 
