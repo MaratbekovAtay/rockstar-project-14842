@@ -17,6 +17,17 @@ inline void unloadTrack()
     delete[] track;
 }
 
+inline void resetGame()
+{ // function to prepare for resetting game, made it beside main.cpp as function as readme requires
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    misses = 0;
+
+    unloadTrack(); // deleting old array
+    loadTrack(); // copy assets
+}
+
 inline bool isValidStroke(unsigned int key, long long ms)
 {
     for (int i = 0; i < trackSize; i++) {

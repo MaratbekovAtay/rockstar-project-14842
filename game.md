@@ -15,3 +15,5 @@ Before starting the practical part of the project, I spent time understanding th
     firstly converted time to pixels, make logic to remove unnecessery notes then drawing process code itself.
 --add end screen (main.cpp)
     just one line which switches programm's state to end state, rest is already written.
+--fixed restart from end screen (main.cpp), (track.h)
+    add new function resetGame in track.h to avoid incomprehensibility in main file and then use it in main.cpp.
