@@ -10,7 +10,7 @@ void update()
     switch (programState) {
     case menuState:
         // TODO => menu while Enter will be pressed
-        if(IsKeyPressed(KEY_ENTER)) {
+        if (IsKeyPressed(KEY_ENTER)) {
             programState = playingState;
             startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
         }
@@ -24,7 +24,8 @@ void update()
         checkForLateKeys();
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
-            // TODO
+            // TODO => when last note will be played + 3 extra seconds programm must switch to results menu
+            programState = endState;
         }
 
         break;
