@@ -63,6 +63,24 @@ inline void drawScore()
         { 0.8f, 0.1f }
     };
     drawText(healthText);
+    Text pauseText1 = { // pause button help while game
+        "Press Q",
+        WHITE,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.2f, 0.1f }
+    };
+    drawText(pauseText1);
+    Text pauseText2 = { // pause button help while game
+        "for pause",
+        WHITE,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.2f, 0.2f }
+    };
+    drawText(pauseText2);
 }
 
 inline void drawFretboard()
@@ -181,6 +199,29 @@ inline void drawLoseState() // function to draw new state for main.cpp --> in dr
     drawText(lostText);
 
     drawText(endSubtitle);
+}
+
+inline void drawPauseState()
+{
+    Text pauseText = {
+        "Pause",
+        WHITE,
+        &defaultFont,
+        80.0f,
+        3.0f,
+        { 0.5f, 0.4f }
+    };
+    drawText(pauseText);
+
+    Text pauseText2 = {
+        "Press Q to continue",
+        WHITE,
+        &defaultFont,
+        40.0f,
+        4.0f,
+        { 0.5f, 0.85f }
+    };
+    drawText(pauseText2);
 }
 
 #endif // GRAPHICS_H

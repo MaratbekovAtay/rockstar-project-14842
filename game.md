@@ -60,3 +60,9 @@ When user presses button Q program immediately stops the game until user again w
     chose putton Q which will switch to pause in update(), exactly in that same place startPauseTime fixates the time of pause.
 --add option to switch from pause to play (main.cpp)
     if user again presses Q pause ceases and startTime which manages all notes doesnt breaks because program adds time in pause to startTime.
+--add text (graphics.h)
+    text to help which button will pause the game while playing.
+--add new function (graphics.h)
+    drawPauseState() func which will draw text while pause state.
+--included new func in //graphics (globals.h)
+    new-made func in list of funcs.
