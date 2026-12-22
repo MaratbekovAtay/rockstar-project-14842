@@ -218,23 +218,32 @@ inline void drawPauseState() // func to draw pause for main.cpp --> in draw()
 {
     Text pauseText = {
         "Pause",
-        WHITE,
+        BLUE,
         &defaultFont,
         80.0f,
         3.0f,
-        { 0.5f, 0.4f }
+        { 0.5f, 0.3f }
     };
     drawText(pauseText);
 
     Text pauseText2 = {
-        "Press Q to continue",
+        "Press  Q  to continue",
         WHITE,
         &defaultFont,
         40.0f,
         4.0f,
-        { 0.5f, 0.65f }
+        { 0.5f, 0.5f }
     };
     drawText(pauseText2);
+    Text pauseText3 = {
+        "Press  Enter  to go to menu",
+        WHITE,
+        &defaultFont,
+        40.0f,
+        4.0f,
+        { 0.5f, 0.7f }
+    };
+    drawText(pauseText3);
     Text scoreText = {
         "Score: " + std::to_string(score),
         {255, 255, 255, 100}, // less white to make more sense of pause

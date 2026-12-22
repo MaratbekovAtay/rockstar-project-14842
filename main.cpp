@@ -56,6 +56,10 @@ void update()
             startTime += std::chrono::steady_clock::now() - startPauseTime;
             programState = playingState;
         }
+        if (IsKeyPressed(KEY_ENTER)) {
+            programState = menuState;
+            resetGame();
+        }
         break;
     }
 }

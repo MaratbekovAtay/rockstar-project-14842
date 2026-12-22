@@ -74,3 +74,9 @@ When user presses button Q program immediately stops the game until user again w
     new-made func in list of funcs.
 --add new case in draw() (main.cpp)
     added case pausedState, when program in pause he will draw pause and fixed fretboard.
+--add option to go to menu from pause (main.cpp)
+    added new if() constract which checks and if user presses Enter he switches to menu state.
+--add text (graphics.h)
+    added helping text for user how to go to menu.
+--a little fixings in design (graphics.h)
+    changes in text.
