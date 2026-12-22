@@ -16,6 +16,8 @@ inline size_t score = 0, combo = 0, maxCombo = 0, misses = 0;
 inline constexpr int maxHealth = 15; // maximum health so it is const
 inline int health = maxHealth; // health variable which will change in game so it is not const
 
+inline std::chrono::steady_clock::time_point startPauseTime; // new variable to fixate time of pause moment
+
 struct Pick {
     KeyboardKey type;
     long long timestamp;

@@ -54,3 +54,9 @@ When user presses button Q program immediately stops the game until user again w
 
 --add new program state (globals.h)
     add pausedState in enum ProgramState.
+--add new variable (globals.h)
+    add new time fixate variable to remember time of when pause was pressed.
+--add option to switch to pause (main.cpp)
+    chose putton Q which will switch to pause in update(), exactly in that same place startPauseTime fixates the time of pause.
+--add option to switch from pause to play (main.cpp)
+    if user again presses Q pause ceases and startTime which manages all notes doesnt breaks because program adds time in pause to startTime.

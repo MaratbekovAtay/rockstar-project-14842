@@ -16,6 +16,11 @@ void update()
         }
         break;
     case playingState:
+        if (IsKeyPressed(KEY_Q)) { // button for pause
+            startPauseTime = std::chrono::steady_clock::now();
+            programState = pausedState;
+            break;
+        }
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
             if (IsKeyPressed(key))
                 registerKeyPress(key);
@@ -41,9 +46,15 @@ void update()
         }
         break;
     case loseState: // processing new state
-        if (IsKeyPressed(KEY_ENTER)) {
+        if (IsKeyPressed(KEY_ENTER)) { // if user presses ENTER program goes to menu
             programState = menuState;
             resetGame();
+        }
+        break;
+    case pausedState: // processing new state
+        if (IsKeyPressed(KEY_Q)) { // if user presses again presses Q pause ceases
+            startTime += std::chrono::steady_clock::now() - startPauseTime;
+            programState = playingState;
         }
         break;
     }
