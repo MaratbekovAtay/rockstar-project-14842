@@ -54,6 +54,15 @@ inline void drawScore()
         { 0.8f, 0.9f }
     };
     drawText(comboText);
+    Text healthText = { // health bar while game
+        "Health: " + std::to_string(health),
+        RED,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.8f, 0.1f }
+    };
+    drawText(healthText);
 }
 
 inline void drawFretboard()
@@ -155,6 +164,21 @@ inline void drawEndScreen()
         { 0.5f, 0.6f }
     };
     drawText(missesText);
+
+    drawText(endSubtitle);
+}
+
+inline void drawLoseState() // function to draw new state for main.cpp --> in draw()
+{
+    Text lostText = {
+        "You Lost",
+        RED,
+        &defaultFont,
+        80.0f,
+        3.0f,
+        { 0.5f, 0.4f }
+    };
+    drawText(lostText);
 
     drawText(endSubtitle);
 }

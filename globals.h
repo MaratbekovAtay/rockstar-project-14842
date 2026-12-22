@@ -13,6 +13,9 @@ inline constexpr long long forgivenessEpsilon = 48; // ms
 inline constexpr long long trackSpacing = 3000; // ms; buffer on either end of the track
 inline size_t score = 0, combo = 0, maxCombo = 0, misses = 0;
 
+inline constexpr int maxHealth = 15; // maximum health so it is const
+inline int health = maxHealth; // health variable which will change in game so it is not const
+
 struct Pick {
     KeyboardKey type;
     long long timestamp;
@@ -81,7 +84,8 @@ inline Sound key1Sound, key2Sound, key3Sound, key4Sound, keyMissSound;
 inline enum ProgramState {
     menuState,
     playingState,
-    endState
+    endState,
+    loseState // new program state
 } programState = menuState;
 
 // track.h
@@ -99,6 +103,7 @@ inline void drawScore();
 inline void drawFretboard();
 inline void drawKeys();
 inline void drawEndScreen();
+inline void drawLoseState(); // dont forgetting to include new func
 
 // assets.h
 void loadImages();

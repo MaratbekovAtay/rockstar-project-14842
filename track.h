@@ -17,12 +17,21 @@ inline void unloadTrack()
     delete[] track;
 }
 
+inline void registerMiss() // function for misses to avoid extra code
+{
+    misses++;
+    health--; // when user misses health decreases
+    combo = 0;
+    play(keyMissSound);
+}
+
 inline void resetGame()
 { // function to prepare for resetting game, made it beside main.cpp as function as readme requires
     score = 0;
     combo = 0;
     maxCombo = 0;
     misses = 0;
+    health = maxHealth; // resetting health bar also
 
     unloadTrack(); // deleting old array
     loadTrack(); // copy assets
@@ -69,10 +78,8 @@ inline void registerKeyPress(unsigned int key)
         }
 
     } else {
-        // TODO => if user doesn't pressed button in time, score of misses will preserve miss and combo will be zero, also sound of miss
-        misses++;
-        combo = 0;
-        play(keyMissSound);
+        // TODO => if user doesn't pressed button in time, register miss
+        registerMiss();
     }
 }
 
@@ -85,9 +92,7 @@ inline void checkForLateKeys()
                 track[i].type = KEY_NULL;
 
                 // TODO => if note missed record it
-                misses++;
-                combo = 0;
-                play(keyMissSound);
+                registerMiss();
             }
         }
     }

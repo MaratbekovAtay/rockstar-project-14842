@@ -19,3 +19,23 @@ Before starting the practical part of the project, I spent time understanding th
     add new function resetGame in track.h to avoid incomprehensibility in main file and then use it in main.cpp.
 --add max combo and misses in end screen (graphics.h)
     copied from score and refined for max combo and misses.
+
+// In this moment basic requirements were ready, so I started extra requirements.
+
+## Health system
+In the beginning user will have 15 health, simply put, 15 chances to miss.
+
+--add variables (global.h)
+    first of all add variable to start making new system.
+--fixed resetGame() (track.h)
+    included in function logic health variables too.
+--add new function registerMiss()
+    to avoid extra code, made new function which will register and return specific code when user misses.
+--add new state (globals.h)
+    add loseState in enum ProgramState.
+--add draw function (graphics.h)
+    add new function drawLoseState() to draw new state and included it in globals.h in //graphics.h
+--include loseState (main.cpp)
+    included new state into update() and draw() functions to processing and drawing new state.
+--add health bar while game (graphics.h)
+    finally added red health bar text while game.
