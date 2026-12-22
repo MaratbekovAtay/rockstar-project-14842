@@ -66,3 +66,11 @@ When user presses button Q program immediately stops the game until user again w
     drawPauseState() func which will draw text while pause state.
 --included new func in //graphics (globals.h)
     new-made func in list of funcs.
+--added to drawPauseState() (graphics.h)
+    added to func score, combo and health texts for more comfortable and also made them darker to make more sense of pause.
+--add new function (graphics.h)
+    made new func drawPauseFretboard() which almost fully same as drawFretboard() but he draws lines darker to make more sense of pause.
+--included new function in //graphics (globals.h)
+    new-made func in list of funcs.
+--add new case in draw() (main.cpp)
+    added case pausedState, when program in pause he will draw pause and fixed fretboard.

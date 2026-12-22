@@ -98,6 +98,19 @@ inline void drawFretboard()
     DrawLineEx({ xOffset, yLimit }, { xOffset + 4.0f * keySize, yLimit }, stringWidth, WHITE);
 }
 
+inline void drawPauseFretboard() // same as drawFretBoard but less white to make sense of pause
+{
+    const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
+    const float yLimit = screenSize.y * bridgeOffset;
+
+    for (int i = 0; i < 4; ++i) {
+        const float stringX = xOffset + i * keySize + keySize * 0.5f;
+        DrawLineEx({ stringX, 0 }, { stringX, yLimit }, stringWidth, { 255, 255, 255, 100 });
+    }
+
+    DrawLineEx({ xOffset, yLimit }, { xOffset + 4.0f * keySize, yLimit }, stringWidth, { 255, 255, 255, 100 });
+}
+
 inline void drawKeys()
 {
     const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
@@ -201,7 +214,7 @@ inline void drawLoseState() // function to draw new state for main.cpp --> in dr
     drawText(endSubtitle);
 }
 
-inline void drawPauseState()
+inline void drawPauseState() // func to draw pause for main.cpp --> in draw()
 {
     Text pauseText = {
         "Pause",
@@ -219,9 +232,36 @@ inline void drawPauseState()
         &defaultFont,
         40.0f,
         4.0f,
-        { 0.5f, 0.85f }
+        { 0.5f, 0.65f }
     };
     drawText(pauseText2);
+    Text scoreText = {
+        "Score: " + std::to_string(score),
+        {255, 255, 255, 100}, // less white to make more sense of pause
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.2f, 0.9f }
+    };
+    drawText(scoreText);
+    Text comboText = {
+        "Combo: " + std::to_string(combo),
+        {255, 255, 255, 100}, // less white to make more sense of pause
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.8f, 0.9f }
+    };
+    drawText(comboText);
+    Text healthText = {
+        "Health: " + std::to_string(health),
+        {230, 41, 55, 100}, // less red to make more sense of pause
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.8f, 0.1f }
+    };
+    drawText(healthText);
 }
 
 #endif // GRAPHICS_H

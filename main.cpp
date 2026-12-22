@@ -77,6 +77,10 @@ void draw()
     case loseState: // drawing new state
         drawLoseState(); // from graphics.h
         break;
+    case pausedState: // drawing pause
+        drawPauseFretboard(); // new func based on drawFretboard()
+        drawPauseState();
+        break;
     }
 }
 
