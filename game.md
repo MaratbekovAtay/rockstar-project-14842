@@ -45,3 +45,12 @@ Grades such as Perfect, Good and Bad based on how good user pressed the button i
 
 --add new variables (globals.h)
     const for perfect hit in ms and same for good hit.
+
+# Changed my mind and instead of making grading system decided to make pause system and track choosing system
+Deleted all grading system changings.
+
+## Pause system
+When user presses button Q program immediately stops the game until user again will press Q.
+
+--add new program state (globals.h)
+    add pausedState in enum ProgramState.
