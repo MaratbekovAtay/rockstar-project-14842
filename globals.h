@@ -16,6 +16,10 @@ inline size_t score = 0, combo = 0, maxCombo = 0, misses = 0;
 inline constexpr int maxHealth = 15; // maximum health so it is const
 inline int health = maxHealth; // health variable which will change in game so it is not const
 
+inline constexpr long long reactionPerfectEpsilon = 50; // new const for perfect hit
+inline constexpr long long reactionGoodEpsilon = 90; // same for good hit
+// didnt make new const for bad hit because i will use perfect and good const and after "else will be bad hit". kept old variables bc they are still need for some code parts
+
 struct Pick {
     KeyboardKey type;
     long long timestamp;

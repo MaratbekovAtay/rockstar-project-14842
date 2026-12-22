@@ -39,3 +39,9 @@ In the beginning user will have 15 health, simply put, 15 chances to miss.
     included new state into update() and draw() functions to processing and drawing new state.
 --add health bar while game (graphics.h)
     finally added red health bar text while game.
+
+## Grading system
+Grades such as Perfect, Good and Bad based on how good user pressed the button in time.
+
+--add new variables (globals.h)
+    const for perfect hit in ms and same for good hit.
