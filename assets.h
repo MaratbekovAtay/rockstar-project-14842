@@ -15,10 +15,10 @@ inline void unloadFonts()
 
 inline void loadImages()
 {
-    key1Texture = LoadTexture("data/textures/key1.png");
-    key2Texture = LoadTexture("data/textures/key2.png");
-    key3Texture = LoadTexture("data/textures/key3.png");
-    key4Texture = LoadTexture("data/textures/key4.png");
+    key1Texture = LoadTexture("data/textures/newKey1.png");
+    key2Texture = LoadTexture("data/textures/newKey2.png");
+    key3Texture = LoadTexture("data/textures/newKey3.png");
+    key4Texture = LoadTexture("data/textures/newKey4.png");
     logotypeTexture = LoadTexture("data/textures/logotype.png");
 }
 
