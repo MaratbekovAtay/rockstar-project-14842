@@ -118,6 +118,7 @@ inline void drawEndScreen();
 inline void drawLoseState(); // dont forgetting to include new func
 inline void drawPauseState(); // dont forgetting to include new func
 inline void drawPauseFretboard(); // dont forgetting to include new func
+inline void drawLaneGlow(); // dont forgetting to include new func
 
 // assets.h
 void loadImages();

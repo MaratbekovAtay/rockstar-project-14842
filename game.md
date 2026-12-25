@@ -100,3 +100,7 @@ If user doesnt misses the note, in that line will be drawn a fire.
     variables for fire's duration, maximum height, minimum height and time.
 --add fires' variables in tracking logic (track.h)
     when note was pressed sound will be played + fixate time in time array + give him random height in height array.
+--add new function (graphics.h)
+    made new func to draw fires where start position taken from drawKey(), color slowly fades out, draws rectangle.
+--included new function in list of functions (globals.h)
+    dont forgetting to include new func in ///graphics.

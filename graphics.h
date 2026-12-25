@@ -273,4 +273,32 @@ inline void drawPauseState() // func to draw pause for main.cpp --> in draw()
     drawText(healthText);
 }
 
+inline void drawLaneGlow() // drawing fire
+{
+    const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
+    const float yLimit = screenSize.y * bridgeOffset;
+
+    for (int i = 0; i < 4; i++) {
+        const long long elapsed = dtmsSince(fireTimes[i]);
+
+        if (elapsed > fireDuration) { // if fire is over or never was skip
+            continue;
+        }
+
+        const float t = static_cast<float>(elapsed) / static_cast<float>(fireDuration);
+
+        const float height = fireHeights[i] * keySize * t; // grows upwards
+        const float alpha = 1.0f - t;                      // fades out
+
+        const float x = xOffset + static_cast<float>(i) * keySize;
+        const float y = yLimit - height;
+
+        // Top is transparent, bottom is bright so looks like a flame
+        DrawRectangleGradientV(
+            static_cast<int>(x), static_cast<int>(y),
+            static_cast<int>(keySize), static_cast<int>(height),
+            Fade(fireColors[i], 0.0f), Fade(fireColors[i], alpha));
+    }
+}
+
 #endif // GRAPHICS_H
