@@ -98,3 +98,5 @@ If user doesnt misses the note, in that line will be drawn a fire.
 
 --add variables, arrays (globals.h)
     variables for fire's duration, maximum height, minimum height and time.
+--add fires' variables in tracking logic (track.h)
+    when note was pressed sound will be played + fixate time in time array + give him random height in height array.
