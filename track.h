@@ -58,22 +58,22 @@ inline void registerKeyPress(unsigned int key)
         case KEY_ONE:
             play(key1Sound);
             fireTimes[0] = std::chrono::steady_clock::now(); // fixate when was note pressed for future drawing
-            fireHeights[0] = GetRandomValue(20, 40) / 10.0f; // random value of fire's height, / 10.0f to get in float type
+            fireHeights[0] = GetRandomValue(30, 60) / 10.0f; // random value of fire's height, / 10.0f to get in float type
             break;
         case KEY_TWO:
             play(key2Sound);
             fireTimes[1] = std::chrono::steady_clock::now();
-            fireHeights[1] = GetRandomValue(20, 40) / 10.0f;
+            fireHeights[1] = GetRandomValue(30, 60) / 10.0f;
             break;
         case KEY_THREE:
             play(key3Sound);
             fireTimes[2] = std::chrono::steady_clock::now();
-            fireHeights[2] = GetRandomValue(20, 40) / 10.0f;
+            fireHeights[2] = GetRandomValue(30, 60) / 10.0f;
             break;
         case KEY_FOUR:
             play(key4Sound);
             fireTimes[3] = std::chrono::steady_clock::now();
-            fireHeights[3] = GetRandomValue(20, 40) / 10.0f;
+            fireHeights[3] = GetRandomValue(30, 60) / 10.0f;
             break;
         }
 

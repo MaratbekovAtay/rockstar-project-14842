@@ -288,7 +288,7 @@ inline void drawLaneGlow() // drawing fire
         const float t = static_cast<float>(elapsed) / static_cast<float>(fireDuration);
 
         const float height = fireHeights[i] * keySize * t; // grows upwards
-        const float alpha = 1.0f - t;                      // fades out
+        const float alpha = 1.0f - t * 0.5f; // fades out
 
         const float x = xOffset + static_cast<float>(i) * keySize;
         const float y = yLimit - height;

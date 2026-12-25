@@ -104,3 +104,7 @@ If user doesnt misses the note, in that line will be drawn a fire.
     made new func to draw fires where start position taken from drawKey(), color slowly fades out, draws rectangle.
 --included new function in list of functions (globals.h)
     dont forgetting to include new func in ///graphics.
+--add and used drawing function (main.cpp)
+    drawed fires by using new function and put it after fretboard to make fires on top of it and before notes to dont block them.
+--fixed fire drawing (graphics.h, track.h)
+    in track.h increased random value of height from (2 to 4) to (3 to 6) to make fires better and in graphics.h reduced fires's fading speed.

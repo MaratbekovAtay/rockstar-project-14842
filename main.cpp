@@ -72,6 +72,7 @@ void draw()
         break;
     case playingState:
         drawFretboard();
+        drawLaneGlow();
         drawKeys();
         drawScore();
         break;
