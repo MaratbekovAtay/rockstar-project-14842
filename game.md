@@ -80,3 +80,9 @@ When user presses button Q program immediately stops the game until user again w
     added helping text for user how to go to menu.
 --a little fixings in design (graphics.h)
     changes in text.
+
+## Assets -> Font
+From google.fonts find out that one font which similar to game's mood. Installed it and put it in data/font.
+
+--fixed font (assets.h)
+    changed road to font file from data/font/ARCADE_N.TTF to data/font/PressStart2P-Regular.ttf so program will use new font. But I faced some challenges because when I checked new font all texts disappeared so I drawed new text in menu to find out if raylib's DrawText still worked so I checked what writed terminal and debugger and saw that "Failed to open file" so i checked assets.h and saw that I writed .tff instead of .ttf.

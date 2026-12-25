@@ -5,7 +5,7 @@
 
 inline void loadFonts()
 {
-    defaultFont = LoadFontEx("data/fonts/ARCADE_N.TTF", 256, nullptr, 0);
+    defaultFont = LoadFontEx("data/fonts/PressStart2P-Regular.ttf", 256, nullptr, 0);
 }
 
 inline void unloadFonts()
