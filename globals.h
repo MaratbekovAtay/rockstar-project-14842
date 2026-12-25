@@ -18,6 +18,15 @@ inline int health = maxHealth; // health variable which will change in game so i
 
 inline std::chrono::steady_clock::time_point startPauseTime; // new variable to fixate time of pause moment
 
+inline constexpr float fireDuration = 200.0f; // new const for maximum duration of fire
+inline constexpr float fireHeightMin = 2.0f; // new const to multiply and get height of fire
+inline constexpr float fireHeightMax = 4.0f; // new const to multiply and get height of fire
+inline Color fireColors[4] = {
+    { 0, 0, 255, 255 }, { 0, 255, 0, 255 }, { 255, 255, 0, 255 }, { 255, 0, 255, 255 }
+};
+inline std::chrono::steady_clock::time_point fireTimes[4];
+inline float fireHeights[4];
+
 struct Pick {
     KeyboardKey type;
     long long timestamp;

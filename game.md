@@ -92,3 +92,9 @@ From google.icons find out 4 similar icons of number 1, 2, 3, 4 and installed th
 
 --fixed textures (assets.h)
     changed road to textures of notes from data/textures/key... to data/textures/newKey... so program will use new textures. In this time only one problem was: icons' sizes. Mine were too big so i find out that original icons were 16x16 so i fixed my icons to 16x16 size.
+
+## Animation -> Fires when notes pressed in time
+If user doesnt misses the note, in that line will be drawn a fire.
+
+--add variables, arrays (globals.h)
+    variables for fire's duration, maximum height, minimum height and time.
