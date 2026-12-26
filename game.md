@@ -108,3 +108,11 @@ If user doesnt misses the note, in that line will be drawn a fire.
     drawed fires by using new function and put it after fretboard to make fires on top of it and before notes to dont block them.
 --fixed fire drawing (graphics.h, track.h)
     in track.h increased random value of height from (2 to 4) to (3 to 6) to make fires better and in graphics.h reduced fires's fading speed.
+
+## Assets -> Sound
+From freesound.org find out 4 notes of piano because I liked them to replace old 4 notes' sounds and 5th sound of drum for miss sound
+
+--add new files (data)
+    add new sound files of notes and miss sound in data/sound.
+--use new sounds (assets.h)
+    changed sounds' files to new ones.

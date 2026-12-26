@@ -45,11 +45,11 @@ inline void drawTexture(const Texture2D& texture, const Vector2 pos, const Vecto
 
 inline void loadSounds()
 {
-    key1Sound = LoadSound("data/sounds/1.ogg");
-    key2Sound = LoadSound("data/sounds/2.ogg");
-    key3Sound = LoadSound("data/sounds/3.ogg");
-    key4Sound = LoadSound("data/sounds/4.ogg");
-    keyMissSound = LoadSound("data/sounds/miss.ogg");
+    key1Sound = LoadSound("data/sounds/piano-bb_A#_major.wav");
+    key2Sound = LoadSound("data/sounds/piano-c_C#_major.wav");
+    key3Sound = LoadSound("data/sounds/piano-d_D_major.wav");
+    key4Sound = LoadSound("data/sounds/piano-e_E_major.wav");
+    keyMissSound = LoadSound("data/sounds/kick-drum-drum-machine-3.wav");
 }
 
 inline void unloadSounds()
