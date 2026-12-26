@@ -116,3 +116,11 @@ From freesound.org find out 4 notes of piano because I liked them to replace old
     add new sound files of notes and miss sound in data/sound.
 --use new sounds (assets.h)
     changed sounds' files to new ones.
+
+## Assets -> Track
+From lafeverenn.com/rockstar I made new track to use.
+
+--add new variable, new struct (globals.h)
+    that code which gave lafeverenn.com/rockstar copied and paste nearby to old track and changed names to more comfort.
+--changed track (track.h)
+    changed old track structs to new ones.

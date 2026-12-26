@@ -43,7 +43,7 @@ inline void drawTexture(const Texture2D& texture, const Vector2 pos, const Vecto
     DrawTexturePro(texture, source, destination, { 0.0f, 0.0f }, 0.0f, WHITE);
 }
 
-inline void loadSounds()
+inline void loadSounds() // which files for sound will be used
 {
     key1Sound = LoadSound("data/sounds/piano-bb_A#_major.wav");
     key2Sound = LoadSound("data/sounds/piano-c_C#_major.wav");

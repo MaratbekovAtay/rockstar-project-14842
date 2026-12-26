@@ -3,12 +3,12 @@
 
 #include "globals.h"
 
-inline void loadTrack()
+inline void loadTrack() // which track will be used
 {
-    trackSize = track1Size;
+    trackSize = track2Size;
     track = new Pick[trackSize];
     for (int i = 0; i < trackSize; i++) {
-        track[i] = track1[i];
+        track[i] = track2[i];
     }
 }
 
