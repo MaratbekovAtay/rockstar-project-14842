@@ -3,7 +3,16 @@
 
 #include "globals.h"
 
-inline void loadTrack() // which track will be used
+inline void loadEasyTrack() // which track will be used
+{
+    trackSize = track1Size;
+    track = new Pick[trackSize];
+    for (int i = 0; i < trackSize; i++) {
+        track[i] = track1[i];
+    }
+}
+
+inline void loadMediumTrack() // which track will be used
 {
     trackSize = track2Size;
     track = new Pick[trackSize];
@@ -12,9 +21,21 @@ inline void loadTrack() // which track will be used
     }
 }
 
+inline void loadHardTrack() // which track will be used
+{
+    trackSize = track3Size;
+    track = new Pick[trackSize];
+    for (int i = 0; i < trackSize; i++) {
+        track[i] = track3[i];
+    }
+}
+
+
 inline void unloadTrack()
 {
     delete[] track;
+    track = nullptr; // made track nullptr so freeing twice is now safe (saw this method from raylib)
+    trackSize = 0;
 }
 
 inline void registerMiss() // function for misses to avoid extra code
@@ -32,9 +53,22 @@ inline void resetGame()
     maxCombo = 0;
     misses = 0;
     health = maxHealth; // resetting health bar also
+}
 
-    unloadTrack(); // deleting old array
-    loadTrack(); // copy assets
+inline void startGame(int number) // new function which replaces resetGame() func and uses it also fixes logic errors for choosing track page
+{
+    trackNumber = number;
+    resetGame();
+    unloadTrack();
+
+    switch (number) {
+    case 1: loadEasyTrack(); break;
+    case 2: loadMediumTrack(); break;
+    case 3: loadHardTrack(); break;
+    }
+
+    startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+    programState = playingState;
 }
 
 inline bool isValidStroke(unsigned int key, long long ms)

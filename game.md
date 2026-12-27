@@ -136,3 +136,9 @@ After user presses Enter program will not start game but transfers user to new t
     in enum programState made new program state for choosing track.
 --add new function (graphics.h)
     made new func drawTrackChoosingState() to draw page for user.
+--add new functions (track.h)
+    made new functions: loadEasyTrack(), loadMediumTrack() and loadHardTrack() which are similar to old function loadTrack() but changed which track will be used and loaded.
+--changed function (track.h)
+    changed func resetGame() now he only returns original values of variables (score, combo, health.....). Also deleted old func loadTrack() because now there are new funcs which will load tracks.
+--add new function (track.h)
+    made new func startGame() which uses resetGame() and unloadTrack() funcs and basically includes in itself all logics for starting game, also it solves logic problem when it is needs to choose which track will be used.
