@@ -142,3 +142,9 @@ After user presses Enter program will not start game but transfers user to new t
     changed func resetGame() now he only returns original values of variables (score, combo, health.....). Also deleted old func loadTrack() because now there are new funcs which will load tracks.
 --add new function (track.h)
     made new func startGame() which uses resetGame() and unloadTrack() funcs and basically includes in itself all logics for starting game, also it solves logic problem when it is needs to choose which track will be used.
+--add logic for buttons (main.cpp)
+    in update() made new case for new program state and made logic for buttons: 1 will startGame easy track and 2 for medium, 3 for hard.
+--add drawing (main.cpp)
+    in draw() included new program state to draw the page with drawTrackChoosingState().
+--changed load function (main.cpp)
+    in main() where uses funcs removed loadTrack() and writed a little switch case which will use needed load track func.

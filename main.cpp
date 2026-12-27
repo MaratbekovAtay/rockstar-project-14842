@@ -11,10 +11,18 @@ void update()
     case menuState:
         // TODO => menu while Enter will be pressed
         if (IsKeyPressed(KEY_ENTER)) {
-            programState = playingState;
-            startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+            programState = trackChoosingState;
         }
         break;
+    case trackChoosingState: // buttons to choose tracks
+    if (IsKeyPressed(KEY_ONE)) {
+        startGame(1);
+    } else if (IsKeyPressed(KEY_TWO)) {
+        startGame(2);
+    } else if (IsKeyPressed(KEY_THREE)) {
+        startGame(3);
+    }
+    break;
     case playingState:
         if (IsKeyPressed(KEY_Q)) { // button for pause
             startPauseTime = std::chrono::steady_clock::now();
@@ -41,14 +49,11 @@ void update()
     case endState:
         if (IsKeyPressed(KEY_ENTER)) {
             programState = menuState;
-            // TODO => need to use new made function from track.h
-            resetGame();
         }
         break;
     case loseState: // processing new state
         if (IsKeyPressed(KEY_ENTER)) { // if user presses ENTER program goes to menu
             programState = menuState;
-            resetGame();
         }
         break;
     case pausedState: // processing new state
@@ -58,7 +63,6 @@ void update()
         }
         if (IsKeyPressed(KEY_ENTER)) {
             programState = menuState;
-            resetGame();
         }
         break;
     }
@@ -86,6 +90,9 @@ void draw()
         drawPauseFretboard(); // new func based on drawFretboard()
         drawPauseState();
         break;
+    case trackChoosingState: // drawing new state
+        drawTrackChoosingState();
+        break;
     }
 }
 
@@ -101,7 +108,14 @@ int main()
     loadImages();
     loadSounds();
     loadFonts();
-    loadTrack();
+    switch(trackNumber) { // loads chosen track
+        case 1: loadEasyTrack();
+            break;
+        case 2: loadMediumTrack();
+            break;
+        case 3: loadHardTrack();
+            break;
+    };
 
     while (!WindowShouldClose()) {
         update();
