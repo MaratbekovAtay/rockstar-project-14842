@@ -124,3 +124,13 @@ From lafeverenn.com/rockstar I made new track to use.
     that code which gave lafeverenn.com/rockstar copied and paste nearby to old track and changed names to more comfort.
 --changed track (track.h)
     changed old track structs to new ones.
+
+## Track choosing system
+After user presses Enter program will not start game but transfers user to new track choosing page where he can choose 3 tracks: easy mode, medium mode and hard mode.
+
+--add variable (globals.h)
+    made new variable trackNumber to preserve user's chosen track number.
+--add new tracks (globals.h)
+    from lafeverenn.com/rockstar made 3 tracks and copied thier code then paste in globals.h.
+--add new program state (globals.h)
+    in enum programState made new program state for choosing track.
