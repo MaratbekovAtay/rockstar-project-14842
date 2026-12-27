@@ -134,3 +134,5 @@ After user presses Enter program will not start game but transfers user to new t
     from lafeverenn.com/rockstar made 3 tracks and copied thier code then paste in globals.h.
 --add new program state (globals.h)
     in enum programState made new program state for choosing track.
+--add new function (graphics.h)
+    made new func drawTrackChoosingState() to draw page for user.

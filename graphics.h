@@ -273,6 +273,36 @@ inline void drawPauseState() // func to draw pause for main.cpp --> in draw()
     drawText(healthText);
 }
 
+inline void drawTrackChoosingState() { // function to draw page of choosing tracks
+    Text easyModeText = {
+        "Press 1 for EASY track",
+        GREEN,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.5f, 0.25f }
+    };
+    drawText(easyModeText);
+    Text mediumModeText = {
+        "Press 2 for MEDIUM track",
+        YELLOW,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.5f, 0.5f }
+    };
+    drawText(mediumModeText);
+    Text hardModeText = {
+        "Press 3 for HARD track",
+        RED,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.5f, 0.75f }
+    };
+    drawText(hardModeText);
+}
+
 inline void drawLaneGlow() // drawing fire
 {
     const float xOffset = screenSize.x / 2.0f - 2.0f * keySize;
