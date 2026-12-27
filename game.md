@@ -20,7 +20,11 @@ Before starting the practical part of the project, I spent time understanding th
 --add max combo and misses in end screen (graphics.h)
     copied from score and refined for max combo and misses.
 
-// In this moment basic requirements were ready, so I started extra requirements.
+
+
+## In this moment basic requirements were ready, so I started extra requirements.
+
+
 
 ## Health system
 In the beginning user will have 15 health, simply put, 15 chances to miss.
@@ -148,3 +152,30 @@ After user presses Enter program will not start game but transfers user to new t
     in draw() included new program state to draw the page with drawTrackChoosingState().
 --changed load function (main.cpp)
     in main() where uses funcs removed loadTrack() and writed a little switch case which will use needed load track func.
+
+
+
+## In this moment project entirely was ready.
+
+
+
+## Project history
+Before starting the project, I studied the starter code and assignment requirements. During the Friday extra class and group WARC session, I learned about important variables and functions. I also asked Prof. Toksaitov and Luna for explanations. After that, I made a plan and started working on the game.
+
+First, I added the menu, scoring system, combo, falling notes, and end screen. Then I started working on extra features, such as health, pause, fire animation, and track selection.
+
+At the beginning, I faced a problem with Git. I cloned the instructor's repository instead of my fork, so I could not push my commits. I fixed this by deleting the clone, forking the repository, and cloning my own fork.
+
+Another problem was restarting the game. After the first run, the track was empty, and the score stayed the same. I solved this by copying the original notes and resetting the game variables in resetGame().
+
+When I added the health system, I used size_t for health. However, it could not store negative values, so the game over condition did not work correctly. I changed its type to int.
+
+The pause system also caused problems. The timer continued running during the pause, so all notes were missed after resuming. I fixed this by saving the pause time and adding the pause duration to startTime.
+
+I also had problems with the fire animation. At first, the fire was invisible because keySize was zero when its size was calculated. I moved the calculation into the drawing function. The fire also flickered because its height changed every frame. I fixed this by choosing a random height only when the player hit a note.
+
+When I changed the font, all text disappeared. After checking the terminal, I found the error Failed to open file. I had written .TFF instead of .TTF in the file path.
+
+While adding track selection, I got a linker error because resetGame() still called the old loadTrack() function. I removed the old calls and updated the functions. Another problem was that all three tracks loaded one after another because I forgot to add break in the switch statement. I fixed this and moved track loading into startGame().
+
+In the end, I completed the project with all the planned features. Most of the problems helped me understand C++, raylib, Git, and debugging better.
